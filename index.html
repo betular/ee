@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WebAR - Gauss Yasası (Düzlem)</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  </head>
+  <body style="margin: 0px; overflow: hidden;">
+    
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+      
+      <a-marker preset="hiro">
+        
+        <a-plane 
+          position="0 0 0" 
+          rotation="-90 0 0" 
+          width="4" 
+          height="4" 
+          color="#d3b692" 
+          material="shader: flat">
+        </a-plane>
+        
+        <a-text value="+" position="-1.5 0.01 -1.5" color="black" scale="0.8 0.8 0.8"></a-text>
+        <a-text value="+" position="-0.5 0.01 -0.5" color="black" scale="0.8 0.8 0.8"></a-text>
+        <a-text value="+" position="0.5 0.01 0.5" color="black" scale="0.8 0.8 0.8"></a-text>
+        <a-text value="+" position="1.5 0.01 1.5" color="black" scale="0.8 0.8 0.8"></a-text>
+
+        
+        <a-cylinder 
+          id="gaussian-surface"
+          position="0 0.5 0" 
+          radius="0.4" 
+          height="1" 
+          rotation="-90 0 0"
+          material="color: #48cae4; transparent: true; opacity: 0.4; side: double">
+        </a-cylinder>
+        
+        <a-text 
+          value="Gaussian surface" 
+          position="0.5 1 0" 
+          scale="0.4 0.4 0.4" 
+          color="black"
+          id="gaussian-label">
+        </a-text>
+
+        
+        <a-entity position="0 0.05 0">
+            <a-entity id="e-field-top" rotation="-90 0 0">
+                <a-box position="0 0.1 0" width="0.005" height="0.4" depth="0.005" color="red"></a-box>
+                <a-cone position="0 0.3 0" radius-bottom="0.015" radius-top="0" height="0.1" color="red"></a-cone>
+            </a-entity>
+            <a-text value="E" position="-0.1 0.2 0" scale="0.3 0.3 0.3" color="red"></a-text>
+        </a-entity>
+        
+        <a-entity position="0 -0.05 0">
+            <a-entity id="e-field-bottom" rotation="90 0 0">
+                <a-box position="0 0.1 0" width="0.005" height="0.4" depth="0.005" color="red"></a-box>
+                <a-cone position="0 0.3 0" radius-bottom="0.015" radius-top="0" height="0.1" color="red"></a-cone>
+            </a-entity>
+             <a-text value="E" position="-0.1 -0.2 0" scale="0.3 0.3 0.3" color="red"></a-text>
+        </a-entity>
+        
+        <a-entity position="0 1 0">
+            <a-entity id="area-vector" rotation="-90 0 0">
+                <a-box position="0 0.1 0" width="0.01" height="0.4" depth="0.01" color="blue"></a-box>
+                <a-cone position="0 0.3 0" radius-bottom="0.02" radius-top="0" height="0.1" color="blue"></a-cone>
+            </a-entity>
+            <a-text value="A" position="0.1 1.2 0" scale="0.3 0.3 0.3" color="blue"></a-text>
+        </a-entity>
+
+      </a-marker>
+      
+      <a-entity camera></a-entity>
+    </a-scene>
+    
+    <script>
+      AFRAME.registerComponent('face-camera', {
+        tick: function () {
+          var target = this.el.sceneEl.camera.el.object3D;
+          this.el.object3D.lookAt(target.position);
+        }
+      });
+      // Etiketlere bu bileşeni ekleyelim
+      document.querySelector('#gaussian-label').setAttribute('face-camera', '');
+    </script>
+    
+  </body>
+</html>
